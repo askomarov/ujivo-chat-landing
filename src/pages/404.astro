@@ -7,7 +7,7 @@ const lang = langFromPath(Astro.url.pathname);
 const t = useTranslations(lang);
 ---
 
-<BaseLayout {lang} title={`${t.notFound.title} — ${t.footer.brand}`} description={t.notFound.text}>
+<BaseLayout {lang} title={`${t.notFound.title} — ${t.footer.brand}`} description={t.notFound.text} noindex>
 	<section class="section not-found">
 		<h1 class="section-title">{t.notFound.title}</h1>
 		<p>{t.notFound.text}</p>
