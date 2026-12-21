@@ -34,10 +34,4 @@ export const langFromPath = (pathname: string): Lang => {
 };
 
 export type { Dictionary } from './types';
-export {
-	LANG_STORAGE_KEY,
-	localeHomePath,
-	matchBrowserLang,
-	persistLang,
-	resolvePreferredLang,
-} from './preference';
+export { LANG_STORAGE_KEY, persistLang } from './preference';

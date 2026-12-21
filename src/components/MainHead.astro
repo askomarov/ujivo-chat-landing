@@ -1,13 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
-import {
-	DEFAULT_LOCALE,
-	HTML_LANG,
-	LANG_STORAGE_KEY,
-	LOCALES,
-	OG_LOCALE,
-	type Lang,
-} from '../i18n';
+import { DEFAULT_LOCALE, HTML_LANG, LOCALES, OG_LOCALE, type Lang } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -16,16 +9,17 @@ interface Props {
 	description: string;
 	/** Путь без префикса локали, для hreflang. */
 	path?: string;
+	/** Служебные страницы вроде 404 не должны попадать в индекс. */
+	noindex?: boolean;
 }
 
-const { lang, title, description, path = '' } = Astro.props;
+const { lang, title, description, path = '', noindex = false } = Astro.props;
 
 const alternates = LOCALES.map((locale) => ({
 	locale,
 	href: getAbsoluteLocaleUrl(locale, path),
 }));
 const canonical = alternates.find((entry) => entry.locale === lang)!.href;
-const localeList = [...LOCALES];
 ---
 
 <meta charset="utf-8" />
@@ -33,69 +27,31 @@ const localeList = [...LOCALES];
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
-{/* Ранний редирект: storage → browser → sr. До первого пейнта. */}
-<script
-	is:inline
-	define:vars={{
-		currentLang: lang,
-		defaultLocale: DEFAULT_LOCALE,
-		locales: localeList,
-		storageKey: LANG_STORAGE_KEY,
-	}}
->
-	(function () {
-		try {
-			var stored = localStorage.getItem(storageKey);
-			var preferred = null;
-
-			if (stored && locales.indexOf(stored) !== -1) {
-				preferred = stored;
-			} else {
-				var browserLangs =
-					navigator.languages && navigator.languages.length
-						? navigator.languages
-						: [navigator.language];
-				for (var i = 0; i < browserLangs.length; i++) {
-					var primary = String(browserLangs[i] || '')
-						.toLowerCase()
-						.split('-')[0];
-					if (primary && locales.indexOf(primary) !== -1) {
-						preferred = primary;
-						break;
-					}
-				}
-				if (!preferred) preferred = defaultLocale;
-				localStorage.setItem(storageKey, preferred);
-			}
-
-			if (preferred === currentLang) return;
-
-			location.replace(preferred === defaultLocale ? '/' : '/' + preferred + '/');
-		} catch (e) {
-			/* storage / private mode */
-		}
-	})();
-</script>
-
-<link rel="canonical" href={canonical} />
 {
-	alternates.map(({ locale, href }) => (
-		<link rel="alternate" hreflang={HTML_LANG[locale]} href={href} />
-	))
-}
-<link
-	rel="alternate"
-	hreflang="x-default"
-	href={alternates.find((entry) => entry.locale === DEFAULT_LOCALE)!.href}
-/>
+	!noindex && (
+		<>
+			<link rel="canonical" href={canonical} />
+			{alternates.map(({ locale, href }) => (
+				<link rel="alternate" hreflang={HTML_LANG[locale]} href={href} />
+			))}
+			<link
+				rel="alternate"
+				hreflang="x-default"
+				href={alternates.find((entry) => entry.locale === DEFAULT_LOCALE)!.href}
+			/>
+			<link rel="sitemap" href="/sitemap-index.xml" />
 
-<meta property="og:type" content="website" />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
-<meta property="og:locale" content={OG_LOCALE[lang]} />
-<meta name="twitter:card" content="summary_large_image" />
+			<meta property="og:type" content="website" />
+			<meta property="og:title" content={title} />
+			<meta property="og:description" content={description} />
+			<meta property="og:url" content={canonical} />
+			<meta property="og:locale" content={OG_LOCALE[lang]} />
+			<meta name="twitter:card" content="summary_large_image" />
+		</>
+	)
+}
 
 <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
