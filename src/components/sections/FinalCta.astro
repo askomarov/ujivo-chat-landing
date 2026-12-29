@@ -1,4 +1,5 @@
 ---
+import { REGISTER_URL } from '../../config';
 import type { Dictionary } from '../../i18n';
 
 interface Props {
@@ -15,31 +16,10 @@ const { cta } = Astro.props;
 			<span class="accent-text">{cta.titleAccent}</span>
 		</h2>
 		<p class="cta-sub">{cta.subtitle}</p>
-		<button type="button" class="btn btn-primary btn-lg" id="cta-contact-btn" data-sound="hi75-soft">{cta.button}</button>
+		<a href={REGISTER_URL} class="btn btn-primary btn-lg" data-sound="hi75-soft">{cta.button}</a>
 		<p class="cta-note">{cta.note}</p>
 	</div>
 </section>
-
-<script>
-	function openUjivoChat() {
-		const widget = document.querySelector('ujivo-chat');
-		if (!widget) return;
-
-		// После деплоя widget с публичным API
-		if (typeof widget.open === 'function') {
-			widget.open();
-			return;
-		}
-
-		// Fallback: клик по FAB в Shadow DOM (текущий prod-бандл)
-		const root = widget.shadowRoot;
-		const panel = root?.querySelector('[data-panel]');
-		const toggle = root?.querySelector('[data-toggle]');
-		if (panel?.classList.contains('hidden')) toggle?.click();
-	}
-
-	document.getElementById('cta-contact-btn')?.addEventListener('click', openUjivoChat);
-</script>
 
 <style>
 	.cta-section {

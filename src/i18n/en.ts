@@ -242,8 +242,8 @@ export const en: Dictionary = {
 		titleLine: 'Don’t lose leads',
 		titleAccent: 'while opening a dashboard',
 		subtitle: 'Paste the widget. Connect Telegram. Reply from your phone.',
-		button: 'Message me',
-		note: 'Want to try? Just message me and I’ll set you up with a free account.',
+		button: 'Create an account',
+		note: 'Sign up with your email. Free during MVP, no card needed.',
 	},
 
 	footer: {

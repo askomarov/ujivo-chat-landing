@@ -242,8 +242,8 @@ export const sr: Dictionary = {
 		titleLine: 'Ne gubi leadove',
 		titleAccent: 'dok otvaraš admin panel',
 		subtitle: 'Ubaci vidžet. Poveži Telegram. Odgovaraj sa telefona.',
-		button: 'Piši mi',
-		note: 'Želiš da isprobaš besplatno? Piši mi — napraviću ti nalog. Bez kartice.',
+		button: 'Napravi nalog',
+		note: 'Registracija putem emaila. Besplatno tokom MVP-a, bez kartice.',
 	},
 
 	footer: {

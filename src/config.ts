@@ -1,11 +1,8 @@
 /** URL веб-кабинета. */
 export const LOGIN_URL = 'https://admin.ujivo.com/login';
 
-/**
- * Куда писать за доступом (Telegram / email / форма).
- * Пока заглушка — подставь свой контакт перед публикацией.
- */
-export const CONTACT_URL = 'https://t.me/';
+/** Самостоятельная регистрация в веб-кабинете. */
+export const REGISTER_URL = 'https://admin.ujivo.com/register';
 
 /** Прод-виджет на этом лендинге. */
 export const WIDGET_SRC = 'https://ujivo.com/widget.js';
