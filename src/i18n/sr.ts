@@ -4,7 +4,7 @@ export const sr: Dictionary = {
 	meta: {
 		title: 'Ujivo Chat — Poruke sa sajta odmah u Telegram',
 		description:
-			'Posetilac piše na sajtu — ti odgovaraš iz Telegrama. Bez posebnog panela u džepu. Besplatno tokom MVP-a.',
+			'Posetilac piše na sajtu — ti odgovaraš iz Telegrama. Bez posebnog panela u džepu. Trenutno besplatno.',
 	},
 
 	nav: {
@@ -43,7 +43,6 @@ export const sr: Dictionary = {
 	mockup: {
 		browserUrl: 'yoursite.rs',
 		operatorName: 'Podrška',
-		operatorStatus: 'online',
 		visitorMessage: 'Zdravo! Da li je ovaj artikal još na stanju?',
 		operatorMessage: 'Zdravo! Da, ima. Da poručimo?',
 		inputPlaceholder: 'Unesite poruku…',
@@ -76,7 +75,7 @@ export const sr: Dictionary = {
 			},
 			{
 				problem: 'Vidžet izgleda strano na sajtu',
-				solution: 'Boje podešavaš u kabinetu — pod svoj brend',
+				solution: 'Boje podešavaš u kabinetu i odmah vidiš rezultat',
 			},
 		],
 	},
@@ -86,12 +85,12 @@ export const sr: Dictionary = {
 		title: 'Tri koraka do pokretanja',
 		items: [
 			{
-				title: 'Ubaci kod na sajt',
-				text: 'Jedan tag pre zatvarajućeg `</body>` — vidžet je na mestu.',
+				title: 'Registruj se i ubaci kod',
+				text: 'Upiši domen sajta, kopiraj kod iz kabineta i nalepi ga pre zatvarajućeg `</body>`.',
 			},
 			{
 				title: 'Poveži Telegram grupu',
-				text: 'Supergrupa sa temama, bot kao admin — poruke idu tamo.',
+				text: 'Uključi teme u grupi, dodaj bota kao admina sa pravom da upravlja temama i pošalji u grupu komandu iz kabineta.',
 			},
 			{
 				title: 'Odgovaraj sa telefona',
@@ -120,7 +119,7 @@ export const sr: Dictionary = {
 			},
 			{
 				strong: 'Link u kabinet iz Telegrama.',
-				rest: 'Iz teme — dugme „Otvori u admin panelu”: dijalog, podešavanja, istorija.',
+				rest: 'Dugme ispod poruke otvara taj dijalog u kabinetu.',
 			},
 		],
 		cta: 'Isprobaj besplatno',
@@ -145,15 +144,15 @@ export const sr: Dictionary = {
 		items: [
 			{
 				title: 'Vidžet za bilo koji sajt',
-				text: 'Lagani skript: ne vuče framework i ne usporava stranicu.',
+				text: 'Lagani skript: ne vuče framework i ne usporava stranicu. Na telefonu se chat otvara preko celog ekrana.',
 			},
 			{
 				title: 'Trenutni odgovori',
-				text: 'Poruke, „kuca…”, status online — sve bez kašnjenja.',
+				text: 'Poruke stižu odmah, bez osvežavanja stranice. Na dugmetu chata je broj nepročitanih.',
 			},
 			{
 				title: 'Web kabinet',
-				text: 'Odgovori, podešavanja, istorija, nepročitano — kad ti više odgovara računar.',
+				text: 'Odgovori, istorija, nepročitano — kad ti više odgovara računar. Vidiš ko je sada na sajtu i na kojoj stranici.',
 			},
 			{
 				title: 'Kontakt posetioca',
@@ -161,15 +160,19 @@ export const sr: Dictionary = {
 			},
 			{
 				title: 'Boje pod sajt',
-				text: 'Panel, balončići, dugmad — podešavaš pod svoj brend.',
+				text: 'Izaberi boju brenda ili posebno podesi panel, balončiće i dugmad.',
 			},
 			{
 				title: 'Ime i avatar operatera',
 				text: 'U zaglavlju vidžeta — ko odgovara. Posetilac vidi živog čoveka.',
 			},
 			{
-				title: 'Jedan sajt na startu',
-				text: 'Za sada — jedan sajt po nalogu. Dovoljno za MVP i jedan funnel.',
+				title: 'Automatski pozdrav',
+				text: 'Uključi ga i novom posetiocu će se chat sam otvoriti, sa tvojom prvom porukom.',
+			},
+			{
+				title: 'Jedan sajt po nalogu',
+				text: 'Chat radi na domenu koji upišeš i na njegovim poddomenima. Na tuđem sajtu tvoj kod neće raditi.',
 			},
 		],
 	},
@@ -199,7 +202,7 @@ export const sr: Dictionary = {
 
 	honest: {
 		title: 'Iskreno o tome čega još nema',
-		text: 'Sada: vidžet + Telegram + kabinet, jedan sajt po nalogu. Nema AI agenta, nema WhatsApp i Max, nema end-to-end šifrovanja, tarife još nisu spremne. MVP — ali živi i radi.',
+		text: 'Sada: vidžet + Telegram + kabinet, jedan sajt po nalogu. Kabinet i natpisi u vidžetu su za sada samo na engleskom, a Telegram bot označava poruke na ruskom. Ne mogu da se šalju slike i fajlovi, samo tekst. Nema AI agenta, nema WhatsApp i Max, nema end-to-end šifrovanja, tarife još nisu spremne. Ovo je rana verzija — ali živi i radi.',
 	},
 
 	faq: {
@@ -213,7 +216,8 @@ export const sr: Dictionary = {
 			},
 			{
 				question: 'Teško je instalirati?',
-				answer: 'Ne. Jedan `<script>` pre `</body>` — i vidžet je na sajtu.',
+				answer:
+					'Ne. Kopiraj kod iz kabineta i nalepi ga pre `</body>`. U kabinetu postoje uputstva korak po korak za WordPress, Shopify, Tilda, Wix, Google Tag Manager i Next.js. Ako sajt održava neko drugi, tu je i gotova poruka za njega. Na Tildi je za sopstveni kod potreban plaćeni paket, a na Wixu povezan domen.',
 			},
 			{
 				question: 'Da li je to bot? Ko odgovara?',
@@ -221,17 +225,27 @@ export const sr: Dictionary = {
 					'Odgovara živ čovek. Bot samo prenosi poruke između sajta i Telegrama — ne piše umesto tebe.',
 			},
 			{
+				question: 'Možemo li da odgovaramo udvoje ili kao tim?',
+				answer:
+					'Da, preko Telegrama. Odgovoriti može svako ko je u grupi, zato dodaj samo svoje ljude. Posetilac vidi jedno ime i avatar, koje zadaš u kabinetu. Za sada postoji jedna prijava u kabinet po nalogu.',
+			},
+			{
 				question: 'Koliko sajtova mogu?',
 				answer:
-					'Za sada jedan sajt po nalogu. Dovoljno da pokreneš chat na glavnom funnelu.',
+					'Za sada jedan sajt po nalogu. Poddomeni kao što je `shop.example.com` rade bez dodatnih podešavanja. Ako se sajt preseli, domen možeš da promeniš u kabinetu.',
 			},
 			{
 				question: 'Šta je sa podacima posetilaca?',
 				answer:
-					'Pri prvoj poruci posetilac vidi formu (ime, email, telefon) — može da popuni ili preskoči, a kasnije u vidžetu postoji dugme. Kontakt se čuva u kartici posetioca, ne u istoriji prepiske, i stiže u Telegram kao posebna poruka. Neaktivni dijalozi se automatski brišu posle 90 dana.',
+					'Pri prvoj poruci posetilac vidi formu (ime, email, telefon) — može da popuni ili preskoči, a kasnije u vidžetu postoji dugme. Čuvamo i jezik i tip pregledača, vreme posete i otvorenu stranicu. Kontakt se čuva u kartici posetioca, ne u istoriji prepiske, i stiže u Telegram kao posebna poruka. Neaktivni dijalozi se automatski brišu posle 90 dana.',
 			},
 			{
-				question: 'Da li je prepiska šifrovana? Šta ako sajt bude hakovan?',
+				question: 'Mogu li da obrišem nalog?',
+				answer:
+					'Da, u kabinetu, u bilo kom trenutku. Sa nalogom se trajno brišu sajt, dijalozi i kontakti posetilaca. Poruke koje su već stigle u tvoju Telegram grupu ostaju tamo i brišeš ih ti.',
+			},
+			{
+				question: 'Da li je prepiska šifrovana? Šta ako dođe do upada?',
 				answer:
 					'Sve ide isključivo preko HTTPS-a. Istoriju u kabinetu vidi samo vlasnik sajta, a posetilac samo svoj dijalog. End-to-end šifrovanja kao u Signalu nema — namerno: inače ne bi mogao da odgovaraš iz Telegrama i kabineta. Isto rade Jivo, Crisp i Intercom. Da bi se čuvalo manje podataka, stari dijalozi se brišu posle 90 dana; kopija u tvojoj Telegram grupi ostaje pod tvojom kontrolom.',
 			},
@@ -243,7 +257,7 @@ export const sr: Dictionary = {
 		titleAccent: 'dok otvaraš admin panel',
 		subtitle: 'Ubaci vidžet. Poveži Telegram. Odgovaraj sa telefona.',
 		button: 'Napravi nalog',
-		note: 'Registracija putem emaila. Besplatno tokom MVP-a, bez kartice.',
+		note: 'Registracija putem emaila ili Telegrama. Trenutno besplatno, bez kartice.',
 	},
 
 	footer: {

@@ -4,7 +4,7 @@ export const en: Dictionary = {
 	meta: {
 		title: 'Ujivo Chat — Website messages straight into Telegram',
 		description:
-			'A visitor writes on your site — you reply from Telegram. No dashboard glued to your phone. Free during MVP.',
+			'A visitor writes on your site — you reply from Telegram. No dashboard glued to your phone. Free for now.',
 	},
 
 	nav: {
@@ -43,7 +43,6 @@ export const en: Dictionary = {
 	mockup: {
 		browserUrl: 'yoursite.com',
 		operatorName: 'Support',
-		operatorStatus: 'online',
 		visitorMessage: 'Hi! Is this item still in stock?',
 		operatorMessage: 'Hi! Yes, it’s in stock. Want to place an order?',
 		inputPlaceholder: 'Type a message…',
@@ -76,7 +75,7 @@ export const en: Dictionary = {
 			},
 			{
 				problem: 'The widget looks off-brand',
-				solution: 'Set the colours in the dashboard to match your site',
+				solution: 'Set the colours in the dashboard and see the result at once',
 			},
 		],
 	},
@@ -86,12 +85,12 @@ export const en: Dictionary = {
 		title: 'Three steps to launch',
 		items: [
 			{
-				title: 'Paste the snippet',
-				text: 'One tag before the closing `</body>` — the widget is live.',
+				title: 'Sign up and paste the code',
+				text: 'Enter your site’s domain, copy the code from the dashboard and paste it before the closing `</body>`.',
 			},
 			{
 				title: 'Connect a Telegram group',
-				text: 'A topics-enabled supergroup, bot as admin — messages land there.',
+				text: 'Turn on topics in the group, add the bot as an admin who can manage topics, and send the command from the dashboard to the group.',
 			},
 			{
 				title: 'Reply from your phone',
@@ -120,7 +119,7 @@ export const en: Dictionary = {
 			},
 			{
 				strong: 'Dashboard link from Telegram.',
-				rest: 'Inside the topic — an “Open in dashboard” button: chat, settings, history.',
+				rest: 'The button under a message opens that conversation in the dashboard.',
 			},
 		],
 		cta: 'Try it free',
@@ -145,15 +144,15 @@ export const en: Dictionary = {
 		items: [
 			{
 				title: 'Widget for any site',
-				text: 'A light script — no heavy framework, doesn’t slow the page.',
+				text: 'A light script — no heavy framework, doesn’t slow the page. On phones the chat opens full screen.',
 			},
 			{
 				title: 'Instant replies',
-				text: 'Messages, typing indicator, online status — all without lag.',
+				text: 'Messages arrive at once, with no page reload. The chat button counts unread ones.',
 			},
 			{
 				title: 'Web dashboard',
-				text: 'Replies, settings, history, unread counters — when you’re at a computer.',
+				text: 'Replies, history, unread counters — when you’re at a computer. See who is on the site now and which page they’re on.',
 			},
 			{
 				title: 'Visitor contact',
@@ -161,15 +160,19 @@ export const en: Dictionary = {
 			},
 			{
 				title: 'Colours that match',
-				text: 'Panel, bubbles, buttons — tune them to your brand.',
+				text: 'Pick your brand colour, or set the panel, bubbles and buttons one by one.',
 			},
 			{
 				title: 'Operator name and avatar',
 				text: 'The widget header shows who’s replying. Visitors see a real person.',
 			},
 			{
-				title: 'One site to start',
-				text: 'For now — one site per account. Enough to run chat on your main funnel.',
+				title: 'Automatic greeting',
+				text: 'Turn it on, and the chat opens by itself for new visitors with your first message.',
+			},
+			{
+				title: 'One site per account',
+				text: 'The chat works on the domain you enter and its subdomains. Your code won’t run on someone else’s site.',
 			},
 		],
 	},
@@ -199,7 +202,7 @@ export const en: Dictionary = {
 
 	honest: {
 		title: 'Honestly, what’s missing so far',
-		text: 'Right now: widget + Telegram + dashboard, one site per account. No AI agent, no WhatsApp or Max, no end-to-end encryption, pricing isn’t ready. It’s an MVP — but it’s live and it works.',
+		text: 'Right now: widget + Telegram + dashboard, one site per account. The dashboard and the widget’s labels are in English only, and the Telegram bot labels messages in Russian. You can’t send photos or files, only text. No AI agent, no WhatsApp or Max, no end-to-end encryption, pricing isn’t ready. It’s an early version — but it’s live and it works.',
 	},
 
 	faq: {
@@ -213,7 +216,8 @@ export const en: Dictionary = {
 			},
 			{
 				question: 'Is it hard to install?',
-				answer: 'No. One `<script>` before `</body>` — and the widget is on your site.',
+				answer:
+					'No. Copy the code from the dashboard and paste it before `</body>`. The dashboard has step-by-step instructions for WordPress, Shopify, Tilda, Wix, Google Tag Manager and Next.js. If someone else looks after your site, there’s a ready message to send them. Tilda needs a paid plan for custom code, and Wix needs a connected domain.',
 			},
 			{
 				question: 'Is it a bot? Who replies?',
@@ -221,17 +225,27 @@ export const en: Dictionary = {
 					'A real person replies. The bot only relays messages between the site and Telegram — it doesn’t write for you.',
 			},
 			{
+				question: 'Can two people or a team reply?',
+				answer:
+					'Yes, through Telegram. Anyone in the group can reply, so add only people you trust. The visitor sees one name and avatar, the ones you set in the dashboard. For now there’s one dashboard login per account.',
+			},
+			{
 				question: 'How many sites can I use?',
 				answer:
-					'One site per account for now. Enough to put chat on your main funnel.',
+					'One site per account for now. Subdomains such as `shop.example.com` work with no extra setup. If your site moves, you can change the domain in the dashboard.',
 			},
 			{
 				question: 'What about visitor data?',
 				answer:
-					'On the first message, visitors see a contact form (name, email, phone) — fill it in or skip, with a button in the widget to send it later. The contact is saved to the visitor card, not the chat history, and arrives in Telegram as a separate message. Inactive conversations are deleted automatically after 90 days.',
+					'On the first message, visitors see a contact form (name, email, phone) — fill it in or skip, with a button in the widget to send it later. We also store the browser type and language, the time of the visit and the page they’re on. The contact is saved to the visitor card, not the chat history, and arrives in Telegram as a separate message. Inactive conversations are deleted automatically after 90 days.',
 			},
 			{
-				question: 'Are chats encrypted? What if the site gets hacked?',
+				question: 'Can I delete my account?',
+				answer:
+					'Yes, in the dashboard, at any time. Your site, conversations and visitor contacts are permanently deleted with it. Messages already sent to your Telegram group stay there, and you delete those yourself.',
+			},
+			{
+				question: 'Are chats encrypted? What if there’s a breach?',
 				answer:
 					'Everything travels over HTTPS only. In the dashboard, only the site owner sees the history; a visitor sees only their own conversation. There’s no Signal-style end-to-end encryption — on purpose: otherwise you couldn’t reply from Telegram and the dashboard. Jivo, Crisp and Intercom work the same way. To keep less data around, old conversations are deleted after 90 days; the copy in your Telegram group stays under your control.',
 			},
@@ -243,7 +257,7 @@ export const en: Dictionary = {
 		titleAccent: 'while opening a dashboard',
 		subtitle: 'Paste the widget. Connect Telegram. Reply from your phone.',
 		button: 'Create an account',
-		note: 'Sign up with your email. Free during MVP, no card needed.',
+		note: 'Sign up with your email or Telegram. Free for now, no card needed.',
 	},
 
 	footer: {

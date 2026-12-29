@@ -82,7 +82,6 @@ export interface Dictionary {
 	mockup: {
 		browserUrl: string;
 		operatorName: string;
-		operatorStatus: string;
 		visitorMessage: string;
 		operatorMessage: string;
 		inputPlaceholder: string;
@@ -118,7 +117,7 @@ export interface Dictionary {
 	features: {
 		eyebrow: string;
 		title: string;
-		items: FixedArray<CardItem, 7>;
+		items: FixedArray<CardItem, 8>;
 	};
 
 	whom: {
@@ -135,7 +134,7 @@ export interface Dictionary {
 	faq: {
 		eyebrow: string;
 		title: string;
-		items: FixedArray<FaqItem, 6>;
+		items: FixedArray<FaqItem, 8>;
 	};
 
 	cta: {
