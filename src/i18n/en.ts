@@ -202,7 +202,7 @@ export const en: Dictionary = {
 
 	honest: {
 		title: 'Honestly, what’s missing so far',
-		text: 'Right now: widget + Telegram + dashboard, one site per account. The dashboard and the widget’s labels are in English only, and the Telegram bot labels messages in Russian. You can’t send photos or files, only text. No AI agent, no WhatsApp or Max, no end-to-end encryption, pricing isn’t ready. It’s an early version — but it’s live and it works.',
+		text: 'Right now: widget + Telegram + dashboard, one site per account. The dashboard and the widget’s labels are in English only. You can’t send photos or files, only text. No AI agent, no WhatsApp or Max, no end-to-end encryption, pricing isn’t ready. It’s an early version — but it’s live and it works.',
 	},
 
 	faq: {

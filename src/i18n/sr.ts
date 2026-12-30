@@ -202,7 +202,7 @@ export const sr: Dictionary = {
 
 	honest: {
 		title: 'Iskreno o tome čega još nema',
-		text: 'Sada: vidžet + Telegram + kabinet, jedan sajt po nalogu. Kabinet i natpisi u vidžetu su za sada samo na engleskom, a Telegram bot označava poruke na ruskom. Ne mogu da se šalju slike i fajlovi, samo tekst. Nema AI agenta, nema WhatsApp i Max, nema end-to-end šifrovanja, tarife još nisu spremne. Ovo je rana verzija — ali živi i radi.',
+		text: 'Sada: vidžet + Telegram + kabinet, jedan sajt po nalogu. Kabinet i natpisi u vidžetu su za sada samo na engleskom. Ne mogu da se šalju slike i fajlovi, samo tekst. Nema AI agenta, nema WhatsApp i Max, nema end-to-end šifrovanja, tarife još nisu spremne. Ovo je rana verzija — ali živi i radi.',
 	},
 
 	faq: {
