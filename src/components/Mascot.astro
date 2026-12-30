@@ -4,7 +4,8 @@ interface Props {
 	directions?: string;
 	/** 3×3 sheet реакций (пока можно ту же картинку) */
 	reactions?: string;
-	size?: number;
+	/** Число — пиксели, строка — любая CSS-длина. */
+	size?: number | string;
 	class?: string;
 	/** Имя для aria-label */
 	label?: string;
@@ -17,11 +18,12 @@ const {
 	class: className,
 	label = 'Ujivo',
 } = Astro.props;
+const cssSize = typeof size === 'number' ? `${size}px` : size;
 ---
 
 <page-mascot
 	class:list={['mascot', className]}
-	style={`--mascot-size: ${size}px; --mascot-directions: url(${JSON.stringify(directions)}); --mascot-reactions: url(${JSON.stringify(reactions)});`}
+	style={`--mascot-size: ${cssSize}; --mascot-directions: url(${JSON.stringify(directions)}); --mascot-reactions: url(${JSON.stringify(reactions)});`}
 	data-label={label}
 >
 	<button type="button" data-sound="popper-dice" aria-label={`Boop the ${label}`}>

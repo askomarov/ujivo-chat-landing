@@ -51,10 +51,17 @@ const { t } = Astro.props;
 		</div>
 	</div>
 
-	<div class="hero-mascot">
-		<Mascot size={128} label="Ujivo" />
+	<div class="hero-mascot" id="heroMascot">
+		<Mascot
+			size="clamp(88px, (100vw - var(--max)) / 2 - 1.5rem, 128px)"
+			label="Ujivo"
+		/>
 	</div>
 </section>
+
+<script>
+	import '../../scripts/mascot-dodge';
+</script>
 
 <style>
 	.hero {
@@ -183,12 +190,30 @@ const { t } = Astro.props;
 		position: relative;
 	}
 
+	/* Обёртка стоит на месте и служит эталоном для проверки наложения,
+	   двигается только сам маскот. По умолчанию он спрятан за нижний край:
+	   data-clear ставит scripts/mascot-dodge.ts, когда под ним нет контента. */
 	.hero-mascot {
 		position: fixed;
 		left: max(1rem, env(safe-area-inset-left));
 		bottom: max(1rem, env(safe-area-inset-bottom));
 		z-index: 40;
+		pointer-events: none;
+	}
+
+	.hero-mascot :global(page-mascot) {
+		visibility: hidden;
+		transform: translateY(calc(100% + 2rem + env(safe-area-inset-bottom)));
+		transition:
+			transform 0.18s ease-in,
+			visibility 0s 0.18s;
+	}
+
+	.hero-mascot[data-clear] :global(page-mascot) {
+		visibility: visible;
 		pointer-events: auto;
+		transform: none;
+		transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 	}
 
 	@media (max-width: 500px) {

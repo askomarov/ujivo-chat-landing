@@ -93,10 +93,11 @@ function init(): void {
 	document.addEventListener('pointerdown', (event) => {
 		if (event.button !== 0) return;
 		if (!(event.target instanceof Element)) return;
-		const source = event.target.closest('[data-sound]');
+		// Обычные ссылки звучат без разметки, data-sound нужен для кнопок и других тонов.
+		const source = event.target.closest('[data-sound], a[href]');
 		if (!(source instanceof HTMLElement)) return;
-		const name = source.dataset.sound;
-		if (!name || !isWired(name)) return;
+		const name = source.dataset.sound ?? CLICK_SOUND;
+		if (!isWired(name)) return;
 		playClick(name);
 	});
 }
